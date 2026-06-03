@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Digital Love Letter untuk Asyfa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #0f0a1f, #2a0f1f);
+            color: #ffe4e1;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* PIN Screen */
+        #pin-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a0033, #4a0022);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .pin-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 60px rgba(255, 105, 180, 0.6);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff69b4;
+        }
+
+        .pin-input {
+            padding: 15px 25px;
+            font-size: 1.8rem;
+            text-align: center;
+            letter-spacing: 8px;
+            width: 320px;
+            background: rgba(0,0,0,0.6);
+            border: 3px solid #ffd700;
+            color: #fff;
+            border-radius: 15px;
+            margin: 20px auto;
+        }
+
+        button {
+            padding: 14px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #ff1493, #ffd700);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ffd700;
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            height: 100vh;
+            position: relative;
+        }
+
+        .luxury-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1518834107812-67b0b6f4c8c3') center/cover no-repeat;
+            filter: brightness(0.55) contrast(1.3);
+            z-index: -2;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, rgba(74, 0, 34, 0.88), rgba(15, 10, 31, 0.88));
+            z-index: -1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            height: 100vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .envelope {
+            font-size: 6rem;
+            margin: 30px 0;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #ffd700;
+            margin: 20px 0;
+            text-shadow: 0 0 30px #ff1493;
+        }
+
+        .letter {
+            background: rgba(255, 248, 240, 0.95);
+            color: #3a1f1f;
+            padding: 50px 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 750px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.25rem;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #8b0000;
+            text-align: right;
+            margin-top: 40px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff1493;
+            animation: fallingHearts 12s linear infinite;
+            opacity: 0.8;
+            z-index: 5;
+        }
+
+        @keyframes fallingHearts {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PIN SCREEN -->
+    <div id="pin-screen">
+        <div class="pin-container">
+            <h1>💌 Untuk Asyfa</h1>
+            <p style="color: #ffd700; margin-bottom: 20px;">Masukkan Kode Rahasia</p>
+            <input type="password" id="pin" class="pin-input" maxlength="8" placeholder="••••••••">
+            <br>
+            <button onclick="checkPin()">Buka Surat Cinta</button>
+            <p id="error" style="color: #ff6b6b; margin-top: 15px; display: none;">Kode salah 💔</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+        <div class="luxury-bg"></div>
+        <div class="overlay"></div>
+
+        <div class="content">
+            <div class="envelope">💖</div>
+            <h1 class="title">My Dearest Assyfa Citra Aulia</h1>
+            
+            <div class="letter">
+                <p>Assalamualaikum, Assyfa...</p>
+                <p>Sejak pertama kali aku melihat senyummu, dunia seolah berhenti berputar. Kamu bukan hanya orang biasa bagiku. Kamu adalah cahaya yang menerangi hari-hariku yang gelap...</p>
+                <!-- (Teks surat sama seperti sebelumnya) -->
+                <p>Aku mencintaimu dengan sepenuh hati.</p>
+                <p style="font-size: 1.6rem; text-align: center; margin: 35px 0; color: #8b0000;">
+                    <strong>Maukah kamu menjadi pacarku?</strong><br>
+                    Maukah kamu membiarkanku mencintaimu selamanya?
+                </p>
+                <div class="signature">
+                    Dengan cinta yang tak berakhir,<br>
+                     Assyfa Citra Aulia💕
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; color: #ffd700; font-size: 1.3rem;">
+                Terima kasih sudah membuka surat ini, Assyfa ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const correctPin = "17122008";
+
+        function checkPin() {
+            const pinInput = document.getElementById('pin').value;
+            const errorMsg = document.getElementById('error');
+            
+            if (pinInput === correctPin) {
+                document.getElementById('pin-screen').style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.getElementById('pin-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    createHearts();
+                    launchLuxuryConfetti();     // Confetti mewah
+                }, 1000);
+            } else {
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 2000);
+            }
+        }
+
+        // Floating Hearts
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = ['💖', '❤️', '💗', '💘'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 1.8 + 1.8) + 'rem';
+                document.getElementById('main-content').appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 25000);
+            }, 280);
+        }
+
+        // ==================== CONFETTI MEWAH BARU ====================
+        function launchLuxuryConfetti() {
+            const emojis = ['💎', '✨', '🌟', '💖', '💗', '🥀', '⭐', '🎀', '🕊️', '🌹'];
+            const colors = ['#ffd700', '#ff1493', '#ff69b4', '#ffffff', '#ffccff', '#ff4500'];
+
+            function createConfetti(count, delay = 0) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.style.position = 'fixed';
+                        confetti.style.zIndex = '9999';
+                        confetti.style.left = Math.random() * 100 + 'vw';
+                        confetti.style.top = '-20px';
+                        confetti.style.fontSize = (Math.random() * 2 + 1.8) + 'rem';
+                        confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.opacity = Math.random() * 0.9 + 0.8;
+                        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                        document.body.appendChild(confetti);
+
+                        let y = 0;
+                        let rotation = Math.random() * 360;
+                        const speed = Math.random() * 7 + 6;
+                        const sway = Math.random() * 2 + 1;
+
+                        const fall = setInterval(() => {
+                            y += speed;
+                            rotation += 8;
+                            confetti.style.top = y + 'vh';
+                            confetti.style.transform = `rotate(\( {rotation}deg) translateX( \){Math.sin(y/20) * sway * 15}px)`;
+
+                            // Efek melambat di tengah (lebih mewah)
+                            if (y > 60 && speed > 4) {
+                                confetti.style.opacity = '0.6';
+                            }
+
+                            if (y > 130) {
+                                clearInterval(fall);
+                                confetti.remove();
+                            }
+                        }, 25);
+                    }, i * 6 + delay);
+                }
+            }
+
+            // Gelombang pertama
+            createConfetti(220, 0);
+            
+            // Gelombang kedua yang lebih mewah
+            setTimeout(() => {
+                createConfetti(180, 800);
+            }, 600);
+        }
+
+        // Enter key
+        document.getElementById('pin').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPin();
+        });
+
+        window.onload = () => document.getElementById('pin').focus();
+    </script>
+</body>
+</html>
